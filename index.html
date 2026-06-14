@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="3D reconstruction of American football game situations from handheld monocular video.">
+  <title>Football3D | Sawafuji &amp; Saito</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-mark" href="#top" aria-label="Football3D home">Football<span>3D</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <h1>3D Reconstruction of American Football Game Situations from <span>Handheld Monocular Video</span></h1>
+      <p class="authors">
+        <a href="#">Kanta Sawafuji</a><sup>1</sup>
+        <span class="author-separator">&middot;</span>
+        <a href="#">Hideo Saito</a><sup>1</sup>
+      </p>
+      <p class="affiliation"><sup>1</sup>Keio University</p>
+      <p class="tagline">CVPR 2026 Workshop on Computer Vision in Sports</p>
+
+      <!-- Replace coming-soon spans with <a class="button" href="..."> links when resources are available. -->
+      <div class="resource-links" aria-label="Project resources">
+        <span class="button unavailable" title="Paper will be available soon">Paper <small>Coming soon</small></span>
+        <span class="button unavailable" title="Code will be released soon">Code <small>Coming soon</small></span>
+        <a class="button" href="#results">
+          <span class="button-icon" aria-hidden="true">&#9654;</span> Video
+        </a>
+        <a class="button" href="#citation">BibTeX</a>
+      </div>
+    </section>
+
+    <section class="teaser section-shell" aria-labelledby="teaser-title">
+      <h2 id="teaser-title" class="visually-hidden">Project teaser</h2>
+      <!-- Replace assets/teaser.png with the final teaser figure. -->
+      <div class="media-frame hero-media" data-placeholder="Project teaser image">
+        <img src="assets/teaser.png" alt="Overview of the football game reconstruction pipeline">
+      </div>
+      <p class="figure-caption">
+        <strong>From video to 3D.</strong> Input handheld video &rarr; field registration &rarr; player localization &rarr; 3D visualization.
+      </p>
+    </section>
+
+    <section id="abstract" class="content-section section-shell">
+      <div class="section-heading">
+        <span>01</span>
+        <h2>Abstract</h2>
+      </div>
+      <!-- Edit this paragraph when the final paper abstract is available. -->
+      <p class="abstract-text">
+        We present a method for reconstructing American football game situations from handheld monocular videos. Unlike professional sports environments that depend on fixed multi-camera systems or instrumented players, our approach targets amateur-level footage captured by a single moving camera. The pipeline estimates field geometry, tracks players, and projects their positions onto the playing surface, then stabilizes the recovered trajectories with pose-aware motion constraints. These estimates support coherent 3D visualization and player-view analysis using only ordinary game video, making spatial game analysis more accessible in settings without specialized capture infrastructure.
+      </p>
+    </section>
+
+    <section id="method" class="content-section section-shell">
+      <div class="section-heading">
+        <span>02</span>
+        <h2>Method</h2>
+      </div>
+      <div class="method-grid">
+        <article class="method-card method-card-featured">
+          <div class="card-number">01</div>
+          <!-- Replace with the field registration method figure. -->
+          <div class="media-frame method-media" data-placeholder="Field registration">
+            <img src="assets/method_registration.png" alt="Topology-constrained field registration">
+          </div>
+          <div class="method-copy">
+            <h3>Topology-Constrained<br>Field Registration</h3>
+            <p>Field markings and their known topology anchor each moving-camera frame to a consistent field coordinate system.</p>
+          </div>
+        </article>
+        <article class="method-card">
+          <div class="card-number">02</div>
+          <!-- Replace with the player tracking and localization method figure. -->
+          <div class="media-frame method-media" data-placeholder="Player localization">
+            <img src="assets/method_localization.png" alt="Player tracking and field localization">
+          </div>
+          <h3>Player Tracking and<br>Field Localization</h3>
+          <p>Detected players are associated over time and projected from image coordinates onto the registered playing surface.</p>
+        </article>
+        <article class="method-card">
+          <div class="card-number">03</div>
+          <!-- Replace with the trajectory smoothing method figure. -->
+          <div class="media-frame method-media" data-placeholder="Trajectory smoothing">
+            <img src="assets/method_smoothing.png" alt="Pose-aware trajectory smoothing">
+          </div>
+          <h3>Pose-aware<br>Trajectory Smoothing</h3>
+          <p>Body pose and motion cues suppress projection noise while preserving rapid, sport-specific changes in direction.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="results" class="content-section results-section">
+      <div class="section-shell">
+        <div class="section-heading light">
+          <span>03</span>
+          <h2>Results</h2>
+        </div>
+        <div class="results-grid">
+          <figure class="result-card wide">
+            <div class="media-frame" data-placeholder="3D reconstruction result">
+              <video controls muted loop playsinline preload="metadata">
+                <source src="assets/video.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>3D reconstruction.</strong> Recovered player locations in a shared world coordinate system.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="content-section section-shell citation-section">
+      <div class="section-heading">
+        <span>04</span>
+        <h2>Citation</h2>
+      </div>
+      <p>If you find this project useful, please cite our work.</p>
+      <div class="code-block">
+        <button id="copy-bibtex" type="button" aria-label="Copy BibTeX citation">Copy</button>
+        <pre><code id="bibtex">@inproceedings{sawafuji2026football3d,
+  title={3D Reconstruction of American Football Game Situations from Handheld Monocular Video},
+  author={Sawafuji, Kanta and Saito, Hideo},
+  booktitle={CVPR Workshop on Computer Vision in Sports},
+  year={2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="section-shell footer-inner">
+      <div>
+        <a class="site-mark footer-mark" href="#top">Football<span>3D</span></a>
+        <!-- Replace this placeholder with the project contact email. -->
+        <p>Contact: <a href="mailto:contact@example.com">contact@example.com</a></p>
+      </div>
+      <p class="updated">Last updated: 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
